@@ -3,73 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Usuarios - Sistema Beta v1.2.3</title>
-    <!-- Bootstrap 5 CDN -->
+    <title>Registro de Usuarios</title>
+    <!--1.- Eliminar todo código comentado - CORREGIDO: Todo el código comentado fue eliminado-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- codigo viejo del diseño anterior -->
-    <!-- <style>
-        body {
-            background-color: #f0f0f0;
-        }
-        .old-header {
-            background-color: #ff6b6b;
-            color: white;
-        }
-        .deprecated-button {
-            background-color: #4ecdc4;
-        }
-    </style> -->
 </head>
 <body class="bg-light">
     <div class="container py-5">
         <div class="card shadow-lg mb-4">
             <div class="card-header bg-primary text-white">
                 <h2 class="mb-0">📝 Registro de Usuarios</h2>
-                <small>Sistema de Base de Datos v1.2.3 - Puerto 8080 - MySQL 5.7</small>
+                <!-- 2.- Mensajes de error - CORREGIDO: Se eliminó información técnica del sistema (versión, puerto, MySQL) -->
             </div>
             <div class="card-body">
-                <form id="registroForm">
+                <form id="registroForm" novalidate>
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="nombre" class="form-label">Nombre(s)</label>
-                            <input type="text" class="form-control" id="nombre" placeholder="Ingresa tu nombre">
+                            <label for="nombre" class="form-label">Nombre(s) <span class="text-danger">*</span></label>
+                            <!-- 10.- Validación de entrada - CORREGIDO: Se agregaron validaciones required, pattern, minlength, maxlength -->
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="nombre" 
+                                placeholder="Ingresa tu nombre"
+                                required
+                                minlength="2"
+                                maxlength="50"
+                                pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
+                                title="Solo se permiten letras y espacios">
+                            <div class="invalid-feedback">
+                                Por favor ingresa un nombre válido (mínimo 2 caracteres, solo letras).
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="apellido1" class="form-label">Primer Apellido</label>
-                            <input type="text" class="form-control" id="apellido1" placeholder="Primer apellido">
+                            <label for="apellido1" class="form-label">Primer Apellido <span class="text-danger">*</span></label>
+                            <!-- 10.- Validación de entrada - CORREGIDO -->
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="apellido1" 
+                                placeholder="Primer apellido"
+                                required
+                                minlength="2"
+                                maxlength="50"
+                                pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
+                                title="Solo se permiten letras y espacios">
+                            <div class="invalid-feedback">
+                                Por favor ingresa un apellido válido.
+                            </div>
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="apellido2" class="form-label">Segundo Apellido</label>
-                            <input type="text" class="form-control" id="apellido2" placeholder="Segundo apellido">
+                            <!-- 10.- Validación de entrada - CORREGIDO -->
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="apellido2" 
+                                placeholder="Segundo apellido"
+                                minlength="2"
+                                maxlength="50"
+                                pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]*"
+                                title="Solo se permiten letras y espacios">
+                            <div class="invalid-feedback">
+                                Por favor ingresa un apellido válido.
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="telefono" class="form-label">Teléfono</label>
-                            <input type="text" class="form-control" id="telefono" placeholder="10 dígitos">
+                            <label for="telefono" class="form-label">Teléfono <span class="text-danger">*</span></label>
+                            <!-- 10.- Validación de entrada - CORREGIDO: tipo tel y pattern para 10 dígitos -->
+                            <input 
+                                type="tel" 
+                                class="form-control" 
+                                id="telefono" 
+                                placeholder="10 dígitos"
+                                required
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                title="Debe contener exactamente 10 dígitos">
+                            <div class="invalid-feedback">
+                                Por favor ingresa un teléfono válido de 10 dígitos.
+                            </div>
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="curp" class="form-label">CURP</label>
-                            <input type="text" class="form-control" id="curp" placeholder="18 caracteres">
+                            <label for="curp" class="form-label">CURP <span class="text-danger">*</span></label>
+                            <!-- 10.- Validación de entrada - CORREGIDO: pattern para 18 caracteres alfanuméricos -->
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="curp" 
+                                placeholder="18 caracteres"
+                                required
+                                pattern="[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[0-9]{2}"
+                                minlength="18"
+                                maxlength="18"
+                                style="text-transform: uppercase;"
+                                title="Formato CURP: 4 letras, 6 números, H/M, 5 letras, 2 números">
+                            <div class="invalid-feedback">
+                                Por favor ingresa un CURP válido de 18 caracteres.
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="email" class="form-label">Correo Electrónico</label>
-                            <input type="text" class="form-control" id="email" placeholder="ejemplo@correo.com">
+                            <label for="email" class="form-label">Correo Electrónico <span class="text-danger">*</span></label>
+                            <!-- 10.- Validación de entrada - CORREGIDO: tipo email para validación automática -->
+                            <input 
+                                type="email" 
+                                class="form-control" 
+                                id="email" 
+                                placeholder="ejemplo@correo.com"
+                                required
+                                maxlength="100"
+                                title="Ingresa un correo electrónico válido">
+                            <div class="invalid-feedback">
+                                Por favor ingresa un correo electrónico válido.
+                            </div>
                         </div>
                     </div>
-
-                    <!--
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="password" class="form-label">Contraseña</label>
-                            <input type="password" class="form-control" id="password">
-                        </div>
-                    </div>
-                    -->
 
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-primary btn-lg">
@@ -80,7 +133,6 @@
             </div>
         </div>
 
-        <!-- Tabla de registros -->
         <div class="mt-4">
             <div class="card shadow">
                 <div class="card-header bg-success text-white">
@@ -98,7 +150,6 @@
                                 </tr>
                             </thead>
                             <tbody id="tablaRegistros">
-                                <!-- Los registros se insertarán aquí -->
                             </tbody>
                         </table>
                     </div>
@@ -107,9 +158,7 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Script principal -->
     <script src="script.js"></script>
 </body>
 </html>
